@@ -1,4 +1,4 @@
-import { cart , addToCart } from '../data/cart.js';
+import { cart , addToCart , loadFromStorage } from '../data/cart.js';
 import { products } from '../data/products.js';
 
 let productsHtml = "";
@@ -70,6 +70,8 @@ function updateCartQuantity() {
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
 }
 
+updateCartQuantity(); 
+
 const addMessageTimeout = {};   // moved outside the function
 
 function addedMessage(productId) {
@@ -96,4 +98,12 @@ document.querySelectorAll('.js-add-to-cart').forEach((btn) => {
     addedMessage(productId);
 
   })
+
+  window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    loadFromStorage();
+    updateCartQuantity();
+  }
+});
+
 });
